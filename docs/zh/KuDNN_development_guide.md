@@ -1,13 +1,5 @@
 # KuDNN开发指南<a name="ZH-CN_TOPIC_0000002453829069"></a>
 
--   **[总述](#ZH-CN_TOPIC_0000002453945481)**
-
--   **[环境变量](#ZH-CN_TOPIC_0000002549219465)**
-
--   **[KuDNN算子库函数说明](#ZH-CN_TOPIC_0000002420506566)**
-
--   **[KuDNN适配PyTorch接口说明](#ZH-CN_TOPIC_0000002454362105)**
-
 ## 总述<a name="ZH-CN_TOPIC_0000002453945481"></a>
 
 大模型鲲鹏KuDNN算子库是用于AI框架的加速算子库，结合鲲鹏CPU微架构特性与软件优化手段，优化AI算子性能。通过插件的形式集成PyTorch等AI框架。
@@ -25,12 +17,7 @@ KuDNN代码已开源，请参见[https://gitcode.com/kunpengcompute/kudnn](https
 |KUDNN_THREAD_TYPE|线程管理后端方式|OMP\KUPL|OMP|
 |KUDNN_NOT_USE_JIT|是否使用JIT动态代码|1|0|
 
-
 ## KuDNN算子库函数说明<a name="ZH-CN_TOPIC_0000002420506566"></a>
-
-- **[函数说明](#ZH-CN_TOPIC_0000002420346726)**
-
-- **[函数定义](#ZH-CN_TOPIC_0000002454065601)**
 
 ### 函数说明<a name="ZH-CN_TOPIC_0000002420346726"></a>
 
@@ -55,40 +42,16 @@ KuDNN目前支持的算子如[表1](#table13167207105619)所示。
 
 **表 2**  KuDNN::TensorInfo初始化需要传入参数列表
 
-|参数名称|数据类型|描述|
-|--|--|--|
-|shape|struct KuDNN::Shape|{d1, d2, d3, m, n}最高5d需要和layout对应。|
-|type|struct KuDNN::Element::Type|枚举类型支持以下4种：KuDNN::Element::TypeT::F16KuDNN::Element::TypeT::F32KuDNN::Element::TypeT::BF16KuDNN::Element::TypeT::S8|
-|layout|enum class KuDNN::Layout|枚举类型，具体支持的排布参考各算子TensorInfo对象初始化时支持的layout类型表格。|
+|参数名称|数据类型| 描述                                                                                                                                                                 |
+|--|--|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|shape|struct KuDNN::Shape| {d1, d2, d3, m, n}最高5d需要和layout对应。                                                                                                                                 |
+|type|struct KuDNN::Element::Type| 枚举类型支持以下4种：<ul><li>KuDNN::Element::TypeT::F16</li><li>KuDNN::Element::TypeT::F32</li><li>KuDNN::Element::TypeT::BF16</li><li>KuDNN::Element::TypeT::S8</li></ul> |
+|layout|enum class KuDNN::Layout| 枚举类型，具体支持的排布参考各算子TensorInfo对象初始化时支持的layout类型表格。                                                                                                                    |
 
 
 ### 函数定义<a name="ZH-CN_TOPIC_0000002454065601"></a>
 
-- **[GEMM（单线程）&Linear（多线程）](#ZH-CN_TOPIC_0000002453945485)**
-
-- **[Linear+postops（relu，silu，gelu）](#ZH-CN_TOPIC_0000002454175873)**
-
-- **[Linear+postops（resext，resmul，residential）](#ZH-CN_TOPIC_0000002454295773)**
-
-- **[SoftMax](#ZH-CN_TOPIC_0000002420776896)**
-
-- **[Conv2d&Conv3d](#ZH-CN_TOPIC_0000002420617032)**
-
-- **[GroupNorm](#ZH-CN_TOPIC_0000002454175877)**
-
-- **[LayerNorm](#ZH-CN_TOPIC_0000002454295777)**
-
-- **[RMSNorm](#ZH-CN_TOPIC_0000002420776900)**
-
-- **[RoPE](#ZH-CN_TOPIC_0000002420617036)**
-
-- **[Embedding](#ZH-CN_TOPIC_0000002454175881)**
-
 #### GEMM（单线程）&Linear（多线程）<a name="ZH-CN_TOPIC_0000002453945485"></a>
-
-- **[功能描述](#ZH-CN_TOPIC_0000002454386793)**
-
-- **[使用说明](#ZH-CN_TOPIC_0000002420867900)**
 
 ##### 功能描述<a name="ZH-CN_TOPIC_0000002454386793"></a>
 
@@ -117,8 +80,8 @@ KuDNN目前支持的算子如[表1](#table13167207105619)所示。
 |weiTensor|KuDNN::TensorInfo|wei张量信息。|{shape，type，layout}|
 |biasTensor（可选）|KuDNN::TensorInfo|bias张量信息。|{shape，type，layout}|
 |dstTensor|KuDNN::TensorInfo|dst张量信息。|{shape，type，layout}|
-|alpha（可选）|float|gemm参数。|默认1.0f|
-|beta（可选）|float|gemm参数。|默认0.0f|
+|alpha（可选）|float|gemm参数。|默认值：1.0f|
+|beta（可选）|float|gemm参数。|默认值：0.0f|
 |numThreads（可选）|int|线程数。|默认设为0时会使用GetMaxNumThreads返回的最大线程数|
 
 
@@ -153,8 +116,8 @@ ValidateInput负责验证Gemm输入参数，并在算子构造过程中自动触
 |weiTensor|KuDNN::TensorInfo|wei张量信息。|{shape，type，layout}|
 |biasTensor（可选）|KuDNN::TensorInfo|bias张量信息。|{shape，type，layout}|
 |dstTensor|KuDNN::TensorInfo|dst张量信息。|{shape，type，layout}|
-|alpha（可选）|float|gemm参数。|默认1.0f|
-|beta（可选）|float|gemm参数。|默认0.0f|
+|alpha（可选）|float|gemm参数。|默认值：1.0f|
+|beta（可选）|float|gemm参数。|默认值：0.0f|
 |numThreads（可选）|int|线程数。|默认设为0时会使用GetMaxNumThreads返回的最大线程数|
 
 
@@ -164,14 +127,13 @@ ValidateInput负责验证Gemm输入参数，并在算子构造过程中自动触
 
     **表 4** TensorInfo对象初始化时支持的Type类型
 
-|srcTensor|weiTensor|dstTensor|biasTensor|
-|--|--|--|--|
-|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|
-|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
-|KuDNN::Element::TypeT::S8(int8)|KuDNN::Element::TypeT::S8(int8)|KuDNN::Element::TypeT::S32(int32)|KuDNN::Element::TypeT::S32(int32)|
-|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::S8(int8)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F32(fp32)|
-|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
-
+    |srcTensor|weiTensor|dstTensor|biasTensor|
+    |--|--|--|--|
+    |KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|
+    |KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
+    |KuDNN::Element::TypeT::S8(int8)|KuDNN::Element::TypeT::S8(int8)|KuDNN::Element::TypeT::S32(int32)|KuDNN::Element::TypeT::S32(int32)|
+    |KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::S8(int8)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F32(fp32)|
+    |KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
 
 - 最高支持5Dtensor，支持顺序数据排布：a、ab、abc、abcd、abcde。
 
@@ -223,10 +185,6 @@ gemmLayer.Run(src, wei, dst, 1, 0, numThreads);
 
 #### Linear+postops（relu，silu，gelu）<a name="ZH-CN_TOPIC_0000002454175873"></a>
 
-- **[功能描述](#ZH-CN_TOPIC_0000002454426901)**
-
-- **[使用说明](#ZH-CN_TOPIC_0000002420708056)**
-
 ##### 功能描述<a name="ZH-CN_TOPIC_0000002454426901"></a>
 
 **算子功能<a name="section115164104527"></a>**
@@ -254,17 +212,16 @@ Linear+relu、Linear+silu、Linear+gelu：在Linear算子计算后，进行relu�
 
 **表 1** LinearActivationLayerFWD函数输入参数
 
-|参数名称|数据类型|描述|取值范围|
-|--|--|--|--|
-|aInfo|KuDNN::TensorInfo|src张量信息。|{shape，type，layout}|
-|bInfo|KuDNN::TensorInfo|weight张量信息。|{shape，type，layout}|
-|cInfo|KuDNN::TensorInfo|dst张量信息。|{shape，type，layout}|
-|biasInfo|KuDNN::TensorInfo|bias张量信息。|{shape，type，layout}|
-|alpha|float|激活函数参数。|默认1.0（kind=RELU时填0）|
-|beta|float|激活函数参数。|默认0.0|
-|kind|enum class|激活函数类型。|默认KuDNN::ActivationFunction::RELU可选SWISH/GELU_TANH/GELU_ERF|
-|numthreads|int|线程数。|默认0|
-
+|参数名称|数据类型|描述| 取值范围                                                                                      |
+|--|--|--|-------------------------------------------------------------------------------------------|
+|aInfo|KuDNN::TensorInfo|src张量信息。| {shape，type，layout}                                                                       |
+|bInfo|KuDNN::TensorInfo|weight张量信息。| {shape，type，layout}                                                                       |
+|cInfo|KuDNN::TensorInfo|dst张量信息。| {shape，type，layout}                                                                       |
+|biasInfo|KuDNN::TensorInfo|bias张量信息。| {shape，type，layout}                                                                       |
+|alpha|float|激活函数参数。| 默认值：1.0（kind=RELU时填0）                                                                     |
+|beta|float|激活函数参数。| 默认值：0.0                                                                                   |
+|kind|enum class|激活函数类型。| <ul><li>默认值：KuDNN::ActivationFunction::RELU</li><li>可选：SWISH/GELU_TANH/GELU_ERF</li></ul> |
+|numthreads|int|线程数。| 默认值：0                                                                                     |
 
 执行算子运算，要传入存放输入的内存地址和输出的内存地址，a、b、c、bias分别是输入矩阵、权重矩阵、输出矩阵及偏置矩阵的内存地址。其中偏置矩阵的地址要根据构造时是否传入bias选择是否传入。
 
@@ -289,16 +246,16 @@ ValidateInput验证Linear+relu、Linear+silu、Linear+gelu输入参数，并在�
 
 **表 3** ValidateInput函数输入参数
 
-|参数名称|数据类型|描述|取值范围|
-|--|--|--|--|
-|srcInfo|KuDNN::TensorInfo|src张量信息。|{shape，type，layout}|
-|weiInfo|KuDNN::TensorInfo|weight张量信息。|{shape，type，layout}|
-|dstInfo|KuDNN::TensorInfo|dst张量信息。|{shape，type，layout}|
-|biasInfo|KuDNN::TensorInfo|bias张量信息。|{shape，type，layout}|
-|alpha|float|激活函数参数。|默认1.0（kind=RELU时为0）|
-|beta|float|激活函数参数。|默认0.0|
-|kind|enum class|激活函数类型。|默认KuDNN::ActivationFunction::RELU可选SWISH/GELU_TANH/GELU_ERF|
-|numthreads|int|线程数。|默认0|
+|参数名称|数据类型|描述| 取值范围                                                                                     |
+|--|--|--|------------------------------------------------------------------------------------------|
+|srcInfo|KuDNN::TensorInfo|src张量信息。| {shape，type，layout}                                                                      |
+|weiInfo|KuDNN::TensorInfo|weight张量信息。| {shape，type，layout}                                                                      |
+|dstInfo|KuDNN::TensorInfo|dst张量信息。| {shape，type，layout}                                                                      |
+|biasInfo|KuDNN::TensorInfo|bias张量信息。| {shape，type，layout}                                                                      |
+|alpha|float|激活函数参数。| 默认值：1.0（kind=RELU时为0）                                                                     |
+|beta|float|激活函数参数。| 默认值：0.0                                                                                   |
+|kind|enum class|激活函数类型。| <ul><li>默认值：KuDNN::ActivationFunction::RELU</li><li>可选：SWISH/GELU_TANH/GELU_ERF</li></ul> |
+|numthreads|int|线程数。| 默认值：0                                                                                      |
 
 
 **支持数据类型<a name="section58051820155313"></a>**
@@ -307,12 +264,11 @@ ValidateInput验证Linear+relu、Linear+silu、Linear+gelu输入参数，并在�
 
     **表 4** TensorInfo对象初始化时支持的Type类型
 
-|srcInfo|weiInfo|dstInfo|biasInfo|
-|--|--|--|--|
-|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|
-|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
-|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|
-
+    |srcInfo|weiInfo|dstInfo|biasInfo|
+    |--|--|--|--|
+    |KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|
+    |KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
+    |KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|
 
 - 最高支持5Dtensor，支持顺序数据排布：a、ab、abc、abcd、abcde。
 
@@ -320,12 +276,12 @@ ValidateInput验证Linear+relu、Linear+silu、Linear+gelu输入参数，并在�
 
     **表 5** TensorInfo对象初始化时支持的Layout类型
 
-|dimension|srcInfo|weiInfo|dstInfo|biasInfo|
-|--|--|--|--|--|
-|2D|ab/ba|ab/ba|ab/ba|ab/ba|
-|3D|abc/acb|abc/acb|abc/acb|abc/acb|
-|4D|abcd/abdc|abcd/abdc|abcd/abdc|abcd/abdc|
-|5D|abcde/abced|abcde/abced|abcde/abced|abcde/abced|
+    |dimension|srcInfo|weiInfo|dstInfo|biasInfo|
+    |--|--|--|--|--|
+    |2D|ab/ba|ab/ba|ab/ba|ab/ba|
+    |3D|abc/acb|abc/acb|abc/acb|abc/acb|
+    |4D|abcd/abdc|abcd/abdc|abcd/abdc|abcd/abdc|
+    |5D|abcde/abced|abcde/abced|abcde/abced|abcde/abced|
 
 
 **使用示例<a name="section20634193719536"></a>**
@@ -363,10 +319,6 @@ linearActivationLayerFwd.Run(src, wei, dst, bias, numThreads);
 
 #### Linear+postops（resext，resmul，residential）<a name="ZH-CN_TOPIC_0000002454295773"></a>
 
-- **[功能描述](#ZH-CN_TOPIC_0000002454386801)**
-
-- **[使用说明](#ZH-CN_TOPIC_0000002420867908)**
-
 ##### 功能描述<a name="ZH-CN_TOPIC_0000002454386801"></a>
 
 **算子功能<a name="section55225391681"></a>**
@@ -391,19 +343,19 @@ Linear+resext、Linear+resmul、Linear+residential：在Linear算子计算后，
 
 **表 1** LinearResFWD函数输入参数
 
-|参数名称|数据类型|描述|取值范围|
-|--|--|--|--|
-|srcInfo|KuDNN::TensorInfo|src张量信息。|{shape，type，layout}|
-|weiInfo|KuDNN::TensorInfo|weight张量信息。|{shape，type，layout}|
-|dstInfo|KuDNN::TensorInfo|dst张量信息。|{shape，type，layout}|
-|biasInfo|KuDNN::TensorInfo|bias张量信息。|{shape，type，layout}|
-|resInfo|KuDNN::TensorInfo|res张量信息。|{shape，type，layout}|
-|linearResInfo|KuDNN::TensorInfo|linear+res输出张量信息。|{shape，type，layout}|
-|alpha|float|linear参数。|默认1.0|
-|beta|float|linear参数。|默认0.0|
-|gamma|float|res操作参数。|默认1.0（kind为RES_EXT时gamma与res矩阵相乘，其他时候不生效）|
-|kind|enum class|激活函数类型。|默认KuDNN::ResOpsFunction::RES_IDENTIAL可选RES_EXT/RES_MU|
-|numthreads|int|线程数。|默认0|
+|参数名称|数据类型|描述| 取值范围                                                                                |
+|--|--|--|-------------------------------------------------------------------------------------|
+|srcInfo|KuDNN::TensorInfo|src张量信息。| {shape，type，layout}                                                                 |
+|weiInfo|KuDNN::TensorInfo|weight张量信息。| {shape，type，layout}                                                                 |
+|dstInfo|KuDNN::TensorInfo|dst张量信息。| {shape，type，layout}                                                                 |
+|biasInfo|KuDNN::TensorInfo|bias张量信息。| {shape，type，layout}                                                                 |
+|resInfo|KuDNN::TensorInfo|res张量信息。| {shape，type，layout}                                                                 |
+|linearResInfo|KuDNN::TensorInfo|linear+res输出张量信息。| {shape，type，layout}                                                                 |
+|alpha|float|linear参数。| 默认值：1.0                                                                             |
+|beta|float|linear参数。| 默认值：0.0                                                                             |
+|gamma|float|res操作参数。| 默认值：1.0（kind为RES_EXT时gamma与res矩阵相乘，其他时候不生效）                                         |
+|kind|enum class|激活函数类型。| <ul><li>默认值：KuDNN::ResOpsFunction::RES_IDENTIAL</li><li>可选：RES_EXT/RES_MU</li></ul> |
+|numthreads|int|线程数。| 默认值：0                                                                               |
 
 
 执行算子运算，要传入存放输入的内存地址和输出的内存地址，a、b、c、bias分别是输入矩阵、权重矩阵、输出矩阵及偏置矩阵的内存地址。其中偏置矩阵的地址要根据构造时是否传入bias选择是否传入。
@@ -413,15 +365,15 @@ Linear+resext、Linear+resmul、Linear+residential：在Linear算子计算后，
 
 **表 2** Run函数输入参数
 
-|参数名称|数据类型|描述|取值范围|
-|--|--|--|--|
-|a|void *|输入指针。|大小为MxKxtype.GetSize()的指针|
-|b|void *|权重指针。|大小为KxNxtype.GetSize()的指针|
-|c|void *|输出指针。|大小为MxNxtype.GetSize()的指针|
-|bias|void *|偏置指针。|大小为MxNxtype.GetSize()的指针|
-|res|void *|ops操作的输入指针。|如果ops操作是相乘，res为NxOxtype.GetSize()的指针如果ops操作是相加，res为MxNxtype.GetSize()的指针|
-|linearRes|void *|linear+res操作结果指针。|如果ops操作是相乘，res为MxOxtype.GetSize()的指针如果ops操作是相加，res为MxNxtype.GetSize()的指针|
-|numThreads（可选）|int|线程数。|默认设为0时会使用GetMaxNumThreads返回的最大线程数|
+|参数名称|数据类型|描述| 取值范围                                                                                                  |
+|--|--|--|-------------------------------------------------------------------------------------------------------|
+|a|void *|输入指针。| 大小为MxKxtype.GetSize()的指针                                                                              |
+|b|void *|权重指针。| 大小为KxNxtype.GetSize()的指针                                                                              |
+|c|void *|输出指针。| 大小为MxNxtype.GetSize()的指针                                                                              |
+|bias|void *|偏置指针。| 大小为MxNxtype.GetSize()的指针                                                                              |
+|res|void *|ops操作的输入指针。| <ul><li>如果ops操作是相乘，res为NxOxtype.GetSize()的指针。</li><li>如果ops操作是相加，res为MxNxtype.GetSize()的指针。</li></ul>                   |
+|linearRes|void *|linear+res操作结果指针。| <ul><li>如果ops操作是相乘，res为MxOxtype.GetSize()的指针。</li><li>如果ops操作是相加，res为MxNxtype.GetSize()的指针。</li></ul> |
+|numThreads（可选）|int|线程数。| 默认设为0时会使用GetMaxNumThreads返回的最大线程数                                                                     |
 
 
 ValidateInput负责验证Linear+resext、Linear+resmul、Linear+residential输入参数，也分为有bias版本和无bias版本。在算子构造过程中自动触发执行。
@@ -431,19 +383,19 @@ ValidateInput负责验证Linear+resext、Linear+resmul、Linear+residential输�
 
 **表 3** ValidateInput函数输入参数
 
-|参数名称|数据类型|描述|取值范围|
-|--|--|--|--|
-|srcInfo|KuDNN::TensorInfo|src张量信息。|{shape，type，layout}|
-|weiInfo|KuDNN::TensorInfo|weight张量信息。|{shape，type，layout}|
-|dstInfo|KuDNN::TensorInfo|dst张量信息。|{shape，type，layout}|
-|biasInfo|KuDNN::TensorInfo|bias张量信息。|{shape，type，layout}|
-|resInfo|KuDNN::TensorInfo|res张量信息。|{shape，type，layout}|
-|linearResInfo|KuDNN::TensorInfo|linear+res输出张量信息。|{shape，type，layout}|
-|alpha|float|linear参数。|默认1.0|
-|beta|float|linear参数。|默认0.0|
-|gamma|float|res操作参数。|默认1.0（kind为RES_EXT时gamma与res矩阵相乘，其他时候不生效）|
-|kind|enum class|激活函数类型。|默认KuDNN::ResOpsFunction::RES_IDENTIAL可选RES_EXT/RES_MU|
-|numthreads|int|线程数。|默认0|
+|参数名称|数据类型|描述| 取值范围                                                                                |
+|--|--|--|-------------------------------------------------------------------------------------|
+|srcInfo|KuDNN::TensorInfo|src张量信息。| {shape，type，layout}                                                                 |
+|weiInfo|KuDNN::TensorInfo|weight张量信息。| {shape，type，layout}                                                                 |
+|dstInfo|KuDNN::TensorInfo|dst张量信息。| {shape，type，layout}                                                                 |
+|biasInfo|KuDNN::TensorInfo|bias张量信息。| {shape，type，layout}                                                                 |
+|resInfo|KuDNN::TensorInfo|res张量信息。| {shape，type，layout}                                                                 |
+|linearResInfo|KuDNN::TensorInfo|linear+res输出张量信息。| {shape，type，layout}                                                                 |
+|alpha|float|linear参数。| 默认值：1.0                                                                             |
+|beta|float|linear参数。| 默认值：0.0                                                                             |
+|gamma|float|res操作参数。| 默认值：1.0（kind为RES_EXT时gamma与res矩阵相乘，其他时候不生效）                                         |
+|kind|enum class|激活函数类型。| <ul><li>默认值：KuDNN::ResOpsFunction::RES_IDENTIAL</li><li>可选：RES_EXT/RES_MU</li></ul> |
+|numthreads|int|线程数。| 默认值：0                                                                               |
 
 
 **支持数据类型<a name="section2185718398"></a>**
@@ -452,11 +404,11 @@ ValidateInput负责验证Linear+resext、Linear+resmul、Linear+residential输�
 
     **表 4** TensorInfo对象初始化时支持的Type类型
 
-|srcInfo|weiInfo|dstInfo|biasInfo|resInfo|linearResInfo|
-|--|--|--|--|--|--|
-|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|
-|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
-|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|
+    |srcInfo|weiInfo|dstInfo|biasInfo|resInfo|linearResInfo|
+    |--|--|--|--|--|--|
+    |KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|
+    |KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
+    |KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|KuDNN::Element::TypeT::BF16(bf16)|
 
 
 - 最高支持5Dtensor，支持顺序数据排布：a、ab、abc、abcd、abcde。
@@ -465,12 +417,12 @@ ValidateInput负责验证Linear+resext、Linear+resmul、Linear+residential输�
 
     **表 5** TensorInfo对象初始化时支持的Layout类型
 
-|dimension|srcInfo|weiInfo|dstInfo|biasInfo|
-|--|--|--|--|--|
-|2D|ab/ba|ab/ba|ab/ba|ab/ba|
-|3D|abc/acb|abc/acb|abc/acb|abc/acb|
-|4D|abcd/abdc|abcd/abdc|abcd/abdc|abcd/abdc|
-|5D|abcde/abced|abcde/abced|abcde/abced|abcde/abced|
+    |dimension|srcInfo|weiInfo|dstInfo|biasInfo|
+    |--|--|--|--|--|
+    |2D|ab/ba|ab/ba|ab/ba|ab/ba|
+    |3D|abc/acb|abc/acb|abc/acb|abc/acb|
+    |4D|abcd/abdc|abcd/abdc|abcd/abdc|abcd/abdc|
+    |5D|abcde/abced|abcde/abced|abcde/abced|abcde/abced|
 
 
 **使用示例<a name="section145510237108"></a>**
@@ -515,10 +467,6 @@ linearResFwd.Run(src, wei, dst, bias, res, linearRes, gamma, numThreads);
 ```
 
 #### Softmax<a name="ZH-CN_TOPIC_0000002420776896"></a>
-
-- **[功能描述](#ZH-CN_TOPIC_0000002454426909)**
-
-- **[使用说明](#ZH-CN_TOPIC_0000002420708064)**
 
 ##### 功能描述<a name="ZH-CN_TOPIC_0000002454426909"></a>
 
@@ -586,17 +534,15 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &dstInfo, SizeType axi
 |axis|KuDNN::SizeType|维度信息|0<axis<srcInfo的维度如srcInfo为三维，0<axis<3|
 |algKind|KuDNN::SoftmaxAlgorithmKind|计算类型|KuDNN::SoftmaxAlgorithmKind::SOFTMAX|
 
-
 **支持数据类型<a name="section99481438185615"></a>**
 
 - SoftMax支持fp32数据类型（TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出为Type支持数据类型。）
 
     **表 4** TensorInfo对象初始化时支持的Type类型
 
-|srcInfo|dstInfo|
-|--|--|
-|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
-
+    |srcInfo|dstInfo|
+    |--|--|
+    |KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
 
 - 最高支持5Dtensor，支持顺序数据排布：a、ab、abc、abcd、abcde。
 
@@ -604,14 +550,13 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &dstInfo, SizeType axi
 
     **表 5** TensorInfo对象初始化时支持的Layout类型
 
-|dimension|srcInfo|dstInfo|
-|--|--|--|
-|1D|a|a|
-|2D|ab|ab|
-|3D|abc|abc|
-|4D|abcd|abcd|
-|5D|abcde|abcde|
-
+    |dimension|srcInfo|dstInfo|
+    |--|--|--|
+    |1D|a|a|
+    |2D|ab|ab|
+    |3D|abc|abc|
+    |4D|abcd|abcd|
+    |5D|abcde|abcde|
 
 **使用示例<a name="section933210615577"></a>**
 
@@ -638,10 +583,6 @@ softMaxLayerFwd.Run(src, dst);
 ```
 
 #### Conv2d&Conv3d<a name="ZH-CN_TOPIC_0000002420617032"></a>
-
-- **[功能描述](#ZH-CN_TOPIC_0000002454386809)**
-
-- **[使用说明](#ZH-CN_TOPIC_0000002420867912)**
 
 ##### 功能描述<a name="ZH-CN_TOPIC_0000002454386809"></a>
 
@@ -732,10 +673,10 @@ ValidateInput(const TensorInfo &src, const TensorInfo &weights, const TensorInfo
 
     **表 5** TensorInfo对象初始化时支持的Type类型
 
-|src|weights|dst|bias|
-|--|--|--|--|
-|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|
-|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
+    |src|weights|dst|bias|
+    |--|--|--|--|
+    |KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|KuDNN::Element::TypeT::F16(fp16)|
+    |KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|KuDNN::Element::TypeT::F32(fp32)|
 
 
 -   最高支持5Dtensor，支持顺序数据排布：a、ab、abc、abcd、abcde。
@@ -744,10 +685,10 @@ ValidateInput(const TensorInfo &src, const TensorInfo &weights, const TensorInfo
 
     **表 6** TensorInfo对象初始化时支持的Layout类型
 
-|dimension|src|wei|dst|bias|
-|--|--|--|--|--|
-|4D|abcd/abdc|abcd/abdc|abcd/abdc|abcd/abdc|
-|5D|abcde/abced|abcde/abced|abcde/abced|abcde/abced|
+    |dimension|src|wei|dst|bias|
+    |--|--|--|--|--|
+    |4D|abcd/abdc|abcd/abdc|abcd/abdc|abcd/abdc|
+    |5D|abcde/abced|abcde/abced|abcde/abced|abcde/abced|
 
 
 **使用示例<a name="section121091154105814"></a>**
@@ -788,10 +729,6 @@ convFwdLayer.Run(src, wei, dst, bia);
 
 #### GroupNorm<a name="ZH-CN_TOPIC_0000002454175877"></a>
 
-- **[功能描述](#ZH-CN_TOPIC_0000002454426913)**
-
-- **[使用说明](#ZH-CN_TOPIC_0000002420708068)**
-
 ##### 功能描述<a name="ZH-CN_TOPIC_0000002454426913"></a>
 
 **算子功能<a name="section621520635919"></a>**
@@ -820,13 +757,13 @@ GroupNormalizationLayerFWD(const TensorInfo &srcInfo, const TensorInfo &scaleShi
 
 **表 1** GroupNormalizationLayerFWD函数输入参数
 
-|参数名称|数据类型|描述|取值范围|
-|--|--|--|--|
-|srcInfo|KuDNN::TensorInfo|输入矩阵信息。|{shape{A, ... , D}, type, layout}|
-|scaleShiftInfo|KuDNN::TensorInfo|缩放和偏移矩阵的信息。|{shape{D}, type, layout}|
-|groupSize|KuDNN::SizeType|组大小。|无符号整型，在第二维度上分组的个数|
-|dstInfo|KuDNN::TensorInfo|输出矩阵信息。|{shape{A, ... , D}, type, layout}|
-|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。|默认NONE，可选：USE_GLOBAL_STATS使用传入的mean和var来计算。USE_SCALE对归一化结果再缩放。USE_SHIFT对归一化结果再偏移。|
+|参数名称|数据类型|描述| 取值范围                                                                                                             |
+|--|--|--|------------------------------------------------------------------------------------------------------------------|
+|srcInfo|KuDNN::TensorInfo|输入矩阵信息。| {shape{A, ... , D}, type, layout}                                                                                |
+|scaleShiftInfo|KuDNN::TensorInfo|缩放和偏移矩阵的信息。| {shape{D}, type, layout}                                                                                         |
+|groupSize|KuDNN::SizeType|组大小。| 无符号整型，在第二维度上分组的个数                                                                                                |
+|dstInfo|KuDNN::TensorInfo|输出矩阵信息。| {shape{A, ... , D}, type, layout}                                                                                |
+|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。| 默认值：NONE<br>可选：<ul><li>USE_GLOBAL_STATS使用传入的mean和var来计算。</li><li>USE_SCALE对归一化结果再缩放。USE_SHIFT对归一化结果再偏移。</li></ul> |
 
 
 >![](public_sys-resources/icon-note.gif) **说明：**
@@ -849,7 +786,6 @@ Run(const void *src, void *dst, const void *scale, const void *shift, float *mea
 |saveStats|bool|是否保存计算均值和方差。|布尔值|
 |eps|float|避免除0异常。|浮点数|
 
-
 验证GroupNormalizationLayerFWD的输入参数，并在算子构造过程中自动触发执行。
 
 ValidateInput(const TensorInfo &srcInfo, const TensorInfo &scaleshiftInfo, SizeType groupInfo,const TensorInfo &dstInfo, NormalizationFlags flags)->KuDNN::Status
@@ -864,7 +800,6 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &scaleshiftInfo, SizeT
 |dstInfo|KuDNN::TensorInfo|dst张量信息。|{shape{A, ... , D}, type, layout}|
 |flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。|无符号整型|
 
-
 **支持数据类型<a name="section490214516513"></a>**
 
 TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出为Type支持数据类型。
@@ -873,11 +808,10 @@ TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出�
 
     **表 4** TensorInfo对象初始化时支持的Type类型
 
-|srcInfo|scaleShiftInfo|dstInfo|
-|--|--|--|
-|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|
-|KuDNN::Element::Type::F32(float)|KuDNN::Element::Type::F32(float)|KuDNN::Element::Type::F32(float)|
-
+    |srcInfo|scaleShiftInfo|dstInfo|
+    |--|--|--|
+    |KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|
+    |KuDNN::Element::Type::F32(float)|KuDNN::Element::Type::F32(float)|KuDNN::Element::Type::F32(float)|
 
 -   最高支持3D到5D 的tensor，支持顺序数据排布：abc、abcd、abcde。
 
@@ -885,12 +819,11 @@ TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出�
 
     **表 5** TensorInfo对象初始化时支持的Layout类型
 
-|dimension|srcInfo数据排布|dstInfo数据排布|
-|--|--|--|
-|3D|abc|abc|
-|4D|abcd|abcd|
-|5D|abcde|abcde|
-
+    |dimension|srcInfo数据排布|dstInfo数据排布|
+    |--|--|--|
+    |3D|abc|abc|
+    |4D|abcd|abcd|
+    |5D|abcde|abcde|
 
 **使用示例<a name="section156110161750"></a>**
 
@@ -928,10 +861,6 @@ gnormLayer.Run(src, dst, scale, shift, mean, variance, true, eps);
 
 #### LayerNorm<a name="ZH-CN_TOPIC_0000002454295777"></a>
 
-- **[功能描述](#ZH-CN_TOPIC_0000002454386813)**
-
-- **[使用说明](#ZH-CN_TOPIC_0000002420867916)**
-
 ##### 功能描述<a name="ZH-CN_TOPIC_0000002454386813"></a>
 
 **算子功能<a name="section860033018511"></a>**
@@ -958,13 +887,13 @@ NormalizationLayerFWD(const TensorInfo &srcInfo, const TensorInfo &statsInfo, co
 
 **表 1** NormalizationLayerFWD函数输入参数
 
-|参数名称|数据类型|描述|取值范围|
-|--|--|--|--|
-|srcInfo|KuDNN::TensorInfo|输入矩阵信息。|{shape{A, ... , D}, type, layout}|
-|statInfo|KuDNN::TensorInfo|均值和方差的信息。|{shape{A, ...}, type, layout}|
-|scaleshiftInfo|KuDNN::TensorInfo|缩放矩阵信息。|{shape{D}, type, layout}|
-|dstInfo|KuDNN::TensorInfo|输出矩阵信息。|{shape{A, ... , D}, type, layout}|
-|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。|默认NONE，可选以下参数：USE_GLOBAL_STATS使用传入的mean和var计算。USE_SCALE对归一化结果再放缩。USE_SHIFT对归一化结果再偏移。|
+|参数名称|数据类型|描述| 取值范围                                                                                                                          |
+|--|--|--|-------------------------------------------------------------------------------------------------------------------------------|
+|srcInfo|KuDNN::TensorInfo|输入矩阵信息。| {shape{A, ... , D}, type, layout}                                                                                             |
+|statInfo|KuDNN::TensorInfo|均值和方差的信息。| {shape{A, ...}, type, layout}                                                                                                 |
+|scaleshiftInfo|KuDNN::TensorInfo|缩放矩阵信息。| {shape{D}, type, layout}                                                                                                      |
+|dstInfo|KuDNN::TensorInfo|输出矩阵信息。| {shape{A, ... , D}, type, layout}                                                                                             |
+|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。| 默认值：NONE<br>可选以下参数：<ul><li>USE_GLOBAL_STATS使用传入的mean和var计算。</li><li>USE_SCALE对归一化结果再放缩。</li><li>USE_SHIFT对归一化结果再偏移。</li></ul> |
 
 
 执行算子运算。src和dst分别为输入和输出的指针，scale和shift为放缩和偏移的指针，mean和variance为均值和方差的指针，saveStats表示是否保存计算的均值和方差。eps用于避免除0异常。
@@ -994,14 +923,13 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &statsInfo,const Tenso
 
 **表 3**  ValidateInput函数输入参数
 
-|参数名称|数据类型|描述|取值范围|
-|--|--|--|--|
-|srcInfo|KuDNN::TensorInfo|输入矩阵信息。|{shape{A, ... , D}, type, layout}|
-|statsInfo|KuDNN::TensorInfo|均值和方差的信息。|{shape{A, ...}, type, layout}|
-|scaleshiftInfo|KuDNN::TensorInfo|缩放矩阵信息。|{shape{D}, type, layout}|
-|dstInfo|KuDNN::TensorInfo|输出矩阵信息。|{shape{A, ... , D}, type, layout}|
-|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。|默认NONE，可选USE_GLOBAL_STATSUSE_SCALEUSE_SHIFTFUSE_NORM_RELU|
-
+|参数名称|数据类型|描述| 取值范围                                                                                                         |
+|--|--|--|--------------------------------------------------------------------------------------------------------------|
+|srcInfo|KuDNN::TensorInfo|输入矩阵信息。| {shape{A, ... , D}, type, layout}                                                                            |
+|statsInfo|KuDNN::TensorInfo|均值和方差的信息。| {shape{A, ...}, type, layout}                                                                                |
+|scaleshiftInfo|KuDNN::TensorInfo|缩放矩阵信息。| {shape{D}, type, layout}                                                                                     |
+|dstInfo|KuDNN::TensorInfo|输出矩阵信息。| {shape{A, ... , D}, type, layout}                                                                            |
+|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。| 默认值：NONE<br>可选：<ul><li>USE_GLOBAL_STATS</li><li>USE_SCALE</li><li>USE_SHIFT</li><li>FUSE_NORM_RELU</li></ul> |
 
 **支持数据类型<a name="section1036024368"></a>**
 
@@ -1009,11 +937,10 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &statsInfo,const Tenso
 
     **表 4**  TensorInfo对象初始化时支持的Type类型
 
-|srcInfo|statInfo|scaleShiftInfo|dstInfo|
-|--|--|--|--|
-|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|
-|KuDNN::Element::Type::F32(float)|KuDNN::Element::Type::F32(float)|KuDNN::Element::Type::F32(float)|KuDNN::Element::Type::F32(float)|
-
+    |srcInfo|statInfo|scaleShiftInfo|dstInfo|
+    |--|--|--|--|
+    |KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|
+    |KuDNN::Element::Type::F32(float)|KuDNN::Element::Type::F32(float)|KuDNN::Element::Type::F32(float)|KuDNN::Element::Type::F32(float)|
 
 -   最高支持5Dtensor，支持顺序数据排布：a、ab、abc、abcd、abcde。
 
@@ -1021,13 +948,12 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &statsInfo,const Tenso
 
     **表 5** TensorInfo对象初始化时支持的Layout类型
 
-|dimension|srcInfo数据排布|dstInfo数据排布|
-|--|--|--|
-|2D|ab|ab|
-|3D|abc|abc|
-|4D|abcd|abcd|
-|5D|abcde|abcde|
-
+    |dimension|srcInfo数据排布|dstInfo数据排布|
+    |--|--|--|
+    |2D|ab|ab|
+    |3D|abc|abc|
+    |4D|abcd|abcd|
+    |5D|abcde|abcde|
 
 **使用示例<a name="section1563611141615"></a>**
 
@@ -1065,10 +991,6 @@ lnormLayer.Run(src, dst, scale, shift, mean, variance, true, eps);
 
 #### RMSNorm<a name="ZH-CN_TOPIC_0000002420776900"></a>
 
-- **[功能描述](#ZH-CN_TOPIC_0000002454426917)**
-
-- **[使用说明](#ZH-CN_TOPIC_0000002420708072)**
-
 ##### 功能描述<a name="ZH-CN_TOPIC_0000002454426917"></a>
 
 **算子功能<a name="section1962492810611"></a>**
@@ -1096,13 +1018,13 @@ RMSNormalizationLayerFWD(const TensorInfo &srcInfo, const TensorInfo &statsInfo,
 
 **表 1** RMSNormalizationLayerFWD函数输入参数
 
-|参数名称|数据类型|描述|取值范围|
-|--|--|--|--|
-|srcInfo|KuDNN::TensorInfo|输入矩阵信息。|{shape{A, ... , D}, type, layout}|
-|statsInfo|KuDNN::TensorInfo|均值和方差的信息。|{shape{A, ...}, type, layout}|
-|scaleShiftInfo|KuDNN::TensorInfo|缩放矩阵信息。|{shape{D}, type, layout}|
-|dstInfo|KuDNN::TensorInfo|输出矩阵信息。|{shape{A, ... , D}, type, layout}|
-|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。|默认NONE，可选以下参数：USE_GLOBAL_STATS使用传入的mean和var来计算。USE_SCALE对归一化结果再放缩。USE_SHIFT对归一化结果再偏移。|
+|参数名称|数据类型|描述| 取值范围                                                                                                                          |
+|--|--|--|-------------------------------------------------------------------------------------------------------------------------------|
+|srcInfo|KuDNN::TensorInfo|输入矩阵信息。| {shape{A, ... , D}, type, layout}                                                                                             |
+|statsInfo|KuDNN::TensorInfo|均值和方差的信息。| {shape{A, ...}, type, layout}                                                                                                 |
+|scaleShiftInfo|KuDNN::TensorInfo|缩放矩阵信息。| {shape{D}, type, layout}                                                                                                      |
+|dstInfo|KuDNN::TensorInfo|输出矩阵信息。| {shape{A, ... , D}, type, layout}                                                                                             |
+|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。| 默认值：NONE<br>可选以下参数：<ul><li>USE_GLOBAL_STATS使用传入的mean和var来计算。</li><li>USE_SCALE对归一化结果再放缩。</li><li>USE_SHIFT对归一化结果再偏移。</li></ul> |
 
 
 >![](public_sys-resources/icon-note.gif) **说明：**
@@ -1132,13 +1054,13 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &statsInfo,const Tenso
 
 **表 3**  ValidateInput输入参数
 
-|参数名称|数据类型|描述|取值范围|
-|--|--|--|--|
-|srcInfo|KuDNN::TensorInfo|输入矩阵信息。|{shape{A, ... , D}, type, layout}|
-|statsInfo|KuDNN::TensorInfo|均值和方差的信息。|{shape{A, ...}, type, layout}|
-|scaleShiftInfo|KuDNN::TensorInfo|缩放矩阵信息。|{shape{D}, type, layout}|
-|dstInfo|KuDNN::TensorInfo|输出矩阵信息。|{shape{A, ... , D}, type, layout}|
-|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。|默认NONE，可选：USE_GLOBAL_STATS使用传入的mean和var来计算。USE_SCALE对归一化结果再放缩。USE_SHIFT对归一化结果再偏移。|
+|参数名称|数据类型|描述| 取值范围                                                                                                                       |
+|--|--|--|----------------------------------------------------------------------------------------------------------------------------|
+|srcInfo|KuDNN::TensorInfo|输入矩阵信息。| {shape{A, ... , D}, type, layout}                                                                                          |
+|statsInfo|KuDNN::TensorInfo|均值和方差的信息。| {shape{A, ...}, type, layout}                                                                                              |
+|scaleShiftInfo|KuDNN::TensorInfo|缩放矩阵信息。| {shape{D}, type, layout}                                                                                                   |
+|dstInfo|KuDNN::TensorInfo|输出矩阵信息。| {shape{A, ... , D}, type, layout}                                                                                          |
+|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。| 默认值：NONE<br>可选：<ul><li>USE_GLOBAL_STATS使用传入的mean和var来计算。</li><li>USE_SCALE对归一化结果再放缩。</li><li>USE_SHIFT对归一化结果再偏移。</li></ul> |
 
 
 **支持数据类型<a name="section13759155579"></a>**
@@ -1147,9 +1069,9 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &statsInfo,const Tenso
 
     **表 4** TensorInfo对象初始化时支持的Type类型
 
-|srcInfo|statInfo|scaleShiftInfo|
-|--|--|--|
-|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|
+    |srcInfo|statInfo|scaleShiftInfo|
+    |--|--|--|
+    |KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|KuDNN::Element::Type::F16(fp16)|
 
 
 -   最高支持5Dtensor，支持顺序数据排布：a、ab、abc、abcd、abcde。
@@ -1158,13 +1080,12 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &statsInfo,const Tenso
 
     **表 5** TensorInfo对象初始化时支持的Layout类型
 
-|dimension|srcInfo数据排布|dstInfo数据排布|
-|--|--|--|
-|2D|ab|ab|
-|3D|abc|abc|
-|4D|abcd|abcd|
-|5D|abcde|abcde|
-
+    |dimension|srcInfo数据排布|dstInfo数据排布|
+    |--|--|--|
+    |2D|ab|ab|
+    |3D|abc|abc|
+    |4D|abcd|abcd|
+    |5D|abcde|abcde|
 
 **使用示例<a name="section7831131611713"></a>**
 
@@ -1198,10 +1119,6 @@ rmsLayer1.Run(src, dst, scale, variance, true, eps);
 ```
 
 #### RoPE<a name="ZH-CN_TOPIC_0000002420617036"></a>
-
-- **[功能描述](#ZH-CN_TOPIC_0000002454386817)**
-
-- **[使用说明](#ZH-CN_TOPIC_0000002420867920)**
 
 ##### 功能描述<a name="ZH-CN_TOPIC_0000002454386817"></a>
 
@@ -1238,7 +1155,6 @@ RopeLayerFWD(const int maxPosition, const int dim, const float base = 10000,cons
 |dim|int|head的特征维度。|[1, INT_MAX]|
 |base|float|计算theta的底数。|计算theta的底数|
 |scalingFactor|float|theta的放缩因子。|theta的放缩因子|
-
 
 执行算子运算。
 
@@ -1314,10 +1230,6 @@ layer.Run(query, key, qStride, kStride, batchSize, seqLen, qHeads, kHeads, posit
 
 #### Embedding<a name="ZH-CN_TOPIC_0000002454175881"></a>
 
-- **[功能描述](#ZH-CN_TOPIC_0000002454426921)**
-
-- **[使用说明](#ZH-CN_TOPIC_0000002420708076)**
-
 ##### 功能描述<a name="ZH-CN_TOPIC_0000002454426921"></a>
 
 **算子功能<a name="section185251222386"></a>**
@@ -1353,7 +1265,6 @@ EmbeddingLayerFWD(const int num_embeddings, const int embedding_dim, __fp16 *_we
 |max_norm|float|指定权重向量的最大范数。|推理阶段不涉及|
 |norm_type|float|指定权重向量的范数类型。|推理阶段不涉及|
 
-
 执行算子运算。
 
 Run(int *indice, int dims) ->void
@@ -1364,7 +1275,6 @@ Run(int *indice, int dims) ->void
 |--|--|--|--|
 |indice|int*|需要取出的向量索引组成的数组。|-|
 |dims|int|目标向量维度数。|[1, INT_MAX]|
-
 
 验证EmbeddingLayerFWD的输入参数，并在算子构造过程中自动触发执行。
 
@@ -1380,7 +1290,6 @@ ValidateInput(const int num_embeddings, const int embedding_dim, __fp16 *_weight
 |padding_idx|int|指定填充标记的参数。|[INT_MIN, num_embeddings)|
 |max_norm|float|指定权重向量的最大范数。|推理阶段不涉及|
 |norm_type|float|指定权重向量的范数类型。|推理阶段不涉及|
-
 
 **支持数据类型<a name="section133417571683"></a>**
 
@@ -1406,27 +1315,7 @@ __fp16 *out = embedding.Run(indice, num);
 
 ## KuDNN适配PyTorch接口说明<a name="ZH-CN_TOPIC_0000002454362105"></a>
 
--   **[算子接口](#ZH-CN_TOPIC_0000002454364649)**
-
--   **[使用示例](#ZH-CN_TOPIC_0000002420685894)**
-
 ### 算子接口<a name="ZH-CN_TOPIC_0000002454364649"></a>
-
--   **[接口说明](#ZH-CN_TOPIC_0000002420685886)**
-
--   **[Linear](#ZH-CN_TOPIC_0000002420845746)**
-
--   **[SoftMax](#ZH-CN_TOPIC_0000002454244757)**
-
--   **[Conv](#ZH-CN_TOPIC_0000002454364653)**
-
--   **[GroupNorm](#ZH-CN_TOPIC_0000002420685890)**
-
--   **[LayerNorm](#ZH-CN_TOPIC_0000002420845754)**
-
--   **[RMSNorm](#ZH-CN_TOPIC_0000002454244761)**
-
--   **[Embedding](#ZH-CN_TOPIC_0000002454364657)**
 
 #### 接口说明<a name="ZH-CN_TOPIC_0000002420685886"></a>
 
@@ -1434,16 +1323,15 @@ KuDNN支持的适配后接口如[表1](#table117686416385)所示。
 
 **表 1**  接口说明
 
-|算子|功能|KuDNN支持数据类型|
-|--|--|--|
-|Linear算子|线性变换。|input weight bias output（fp16 fp16 fp16 fp16）input weight bias output（fp16 fp16 fp32 fp32）input weight bias output（int8 int8 int32 int32）input weight bias output（fp16 int8 int32 fp32）input weight bias output（fp32 fp32 fp32 fp32）|
-|SoftMax算子|概率分布归一化。|fp32|
-|Conv算子|局部特征提取。|fp16、fp32|
-|GroupNorm算子|通道分组归一化。|fp16、fp32|
-|LayerNorm算子|层分组归一化。|fp16、fp32|
-|RMSNorm算子|均方根归一化。|fp16|
-|Embedding算子|将整数索引到固定向量。|fp16|
-
+|算子|功能| KuDNN支持数据类型                                                                                                                                                                                                                                          |
+|--|--|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|Linear算子|线性变换。| input weight bias output（fp16 fp16 fp16 fp16）<br>input weight bias output（fp16 fp16 fp32 fp32）<br>input weight bias output（int8 int8 int32 int32）<br>input weight bias output（fp16 int8 int32 fp32）<br>input weight bias output（fp32 fp32 fp32 fp32） |
+|SoftMax算子|概率分布归一化。| fp32                                                                                                                                                                                                                                                 |
+|Conv算子|局部特征提取。| fp16、fp32                                                                                                                                                                                                                                            |
+|GroupNorm算子|通道分组归一化。| fp16、fp32                                                                                                                                                                                                                                            |
+|LayerNorm算子|层分组归一化。| fp16、fp32                                                                                                                                                                                                                                            |
+|RMSNorm算子|均方根归一化。| fp16                                                                                                                                                                                                                                                 |
+|Embedding算子|将整数索引到固定向量。| fp16                                                                                                                                                                                                                                                 |
 
 **表 2**  数据类型
 
@@ -1453,7 +1341,6 @@ KuDNN支持的适配后接口如[表1](#table117686416385)所示。
 |fp32|torch.float32|
 |int8|torch.int8|
 |int32|torch.int32|
-
 
 #### Linear<a name="ZH-CN_TOPIC_0000002420845746"></a>
 
@@ -1481,10 +1368,9 @@ torch.nn.Linear(
 |--|--|--|--|
 |in_features|int|是|输入特征维度。|
 |out_features|int|是|输出特征维度。|
-|bias|bool|否|是否包含偏置（默认True）。|
+|bias|bool|否|是否包含偏置（默认值：True）。|
 |device|torch.device|否|计算设备（如“cpu”，“cuda”）。|
 |dtype|torch.dtype|否|权重数据类型（如torch.float16、torch.float32）。|
-
 
 #### Softmax<a name="ZH-CN_TOPIC_0000002454244757"></a>
 
@@ -1565,13 +1451,12 @@ torch.nn.Conv3d(
 |in_channels|int|是|输入通道数。|
 |out_channels|int|是|输出通道数（卷积核数量）。|
 |kernel_size|int/tuple|是|卷积核尺寸（如3或 (3,3)）。|
-|stride|int/tuple|否|滑动步长（默认1）。|
-|padding|int/tuple/str|否|边界填充（默认0，支持“same”等）。|
-|dilation|int/tuple|否|空洞卷积率（默认1）。|
-|groups|int|否|分组卷积数（默认1，in_channels需被整除）。|
-|bias|bool|否|是否添加偏置（默认True）。|
+|stride|int/tuple|否|滑动步长（默认值：1）。|
+|padding|int/tuple/str|否|边界填充（默认值：0，支持“same”等）。|
+|dilation|int/tuple|否|空洞卷积率（默认值：1）。|
+|groups|int|否|分组卷积数（默认值：1，in_channels需被整除）。|
+|bias|bool|否|是否添加偏置（默认值：True）。|
 |padding_mode|str|否|填充模式（"zeros", "reflect", "replicate", "circular"）。|
-
 
 **表 2** Conv3d
 
@@ -1580,11 +1465,11 @@ torch.nn.Conv3d(
 |in_channels|int|是|输入体积数据的通道数（如RGB视频为3）。|
 |out_channels|int|是|输出通道数（卷积核数量）。|
 |kernel_size|int/tuple|是|三维卷积核尺寸（如(3,3,3)或单值5）。|
-|stride|int/tuple|否|三维滑动步长（默认(1,1,1)）。|
-|padding|int/tuple/str|否|三维边界填充（默认0，支持"same"）。|
-|dilation|int/tuple|否|三维空洞卷积率（默认1）。|
-|groups|int|否|分组卷积数（默认1）。|
-|bias|bool|否|是否添加偏置（默认True）。|
+|stride|int/tuple|否|三维滑动步长（默认值：(1,1,1)）。|
+|padding|int/tuple/str|否|三维边界填充（默认值：0，支持"same"）。|
+|dilation|int/tuple|否|三维空洞卷积率（默认值：1）。|
+|groups|int|否|分组卷积数（默认值：1）。|
+|bias|bool|否|是否添加偏置（默认值：True）。|
 |padding_mode|str|否|填充模式（"zeros", "reflect", "replicate", "circular"）。|
 
 
@@ -1615,9 +1500,8 @@ torch.nn.GroupNorm(
 |--|--|--|--|
 |num_groups|int|是|分组数量（需被num_channels整除）。|
 |num_channels|int|是|输入通道总数。|
-|eps|float|否|数值稳定性常数（默认1e-5）。|
-|affine|bool|否|是否学习缩放因子γ和偏移β（默认True）。|
-
+|eps|float|否|数值稳定性常数（默认值：1e-5）。|
+|affine|bool|否|是否学习缩放因子γ和偏移β（默认值：True）。|
 
 #### LayerNorm<a name="ZH-CN_TOPIC_0000002420845754"></a>
 
@@ -1644,9 +1528,8 @@ torch.nn.LayerNorm(
 |参数|类型|必填|说明|
 |--|--|--|--|
 |normalized_shape|int/list/tuple|是|需归一化的维度（如 [C, H, W]或hidden_size）。|
-|eps|float|否|数值稳定性常数（默认1e-5）。|
-|elementwise_affine|bool|否|是否逐元素学习γ和β（默认True）。|
-
+|eps|float|否|数值稳定性常数（默认值：1e-5）。|
+|elementwise_affine|bool|否|是否逐元素学习γ和β（默认值：True）。|
 
 #### RMSNorm<a name="ZH-CN_TOPIC_0000002454244761"></a>
 
@@ -1677,7 +1560,7 @@ class RMSNorm(torch.nn.Module):
 |参数|类型|必填|说明|
 |--|--|--|--|
 |dim|int|是|输入特征维度。|
-|eps|float|否|数值稳定性常数（默认1e-6）。|
+|eps|float|否|数值稳定性常数（默认值：1e-6）。|
 |weight|tensor|否|可学习的缩放因子（自动创建）。|
 
 
@@ -1708,15 +1591,15 @@ torch.nn.Embedding(
 
 **表 1** 参数说明
 
-|参数|类型|必填|说明|
-|--|--|--|--|
-|num_embeddings|int|是|嵌入字典大小（索引范围[0, num_embeddings-1]）。|
-|embedding_dim|int|是|嵌入向量维度。|
-|padding_idx|int|否|填充索引（该索引对应的向量梯度固定为0）。|
-|max_norm|float|否|最大范数约束（超过时缩放）。|
-|norm_type|float|否|范数计算类型（默认2.0表示L2范数）。|
-|scale_grad_by_freq|bool|否|是否按频率缩放梯度（默认False）。|
-|sparse|bool|否|是否使用稀疏梯度（默认False）。|
+|参数|类型|必填| 说明                                 |
+|--|--|--|------------------------------------|
+|num_embeddings|int|是| 嵌入字典大小（索引范围[0, num_embeddings-1]）。 |
+|embedding_dim|int|是| 嵌入向量维度。                            |
+|padding_idx|int|否| 填充索引（该索引对应的向量梯度固定为0）。              |
+|max_norm|float|否| 最大范数约束（超过时缩放）。                     |
+|norm_type|float|否| 范数计算类型（默认值：2.0，表示L2范数）。            |
+|scale_grad_by_freq|bool|否| 是否按频率缩放梯度（默认值：False）。                |
+|sparse|bool|否| 是否使用稀疏梯度（默认值：False）。                 |
 
 
 ### 使用示例<a name="ZH-CN_TOPIC_0000002420685894"></a>
@@ -1729,21 +1612,8 @@ export KML_BLAS_NOT_USE_HBM=1
 
 >![](public_sys-resources/icon-caution.gif) **注意：**
 >目前使用KuDNN库需要关闭片上内存，原因是KuDNN使用kblas库在启用片上内存时依赖开源库libnuma.so。KuDNN启用asan扫描显示该开源库存在内存泄漏问题。([issue地址](https://github.com/numactl/numactl/issues/247))
+>
 >![](figures/mmleak.png)
-
--   **[Linear](#ZH-CN_TOPIC_0000002420845758)**
-
--   **[SoftMax](#ZH-CN_TOPIC_0000002454244765)**
-
--   **[Conv](#ZH-CN_TOPIC_0000002454364661)**
-
--   **[GroupNorm](#ZH-CN_TOPIC_0000002420685898)**
-
--   **[LayerNorm](#ZH-CN_TOPIC_0000002420845762)**
-
--   **[RMSNorm](#ZH-CN_TOPIC_0000002454244769)**
-
--   **[Embedding](#ZH-CN_TOPIC_0000002454364665)**
 
 #### Linear<a name="ZH-CN_TOPIC_0000002420845758"></a>
 
