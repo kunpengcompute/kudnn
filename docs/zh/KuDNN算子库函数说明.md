@@ -1,6 +1,6 @@
-# KuDNN算子库函数说明
+# KuDNN算子库函数说明<a name="ZH-CN_TOPIC_0000002420506566"></a>
 
-## 函数说明
+## 函数说明<a name="ZH-CN_TOPIC_0000002420346726"></a>
 
 KuDNN目前支持的算子如[表1](#table13167207105619)所示。
 
@@ -30,23 +30,23 @@ KuDNN目前支持的算子如[表1](#table13167207105619)所示。
 |layout|enum class KuDNN::Layout| 枚举类型，具体支持的排布参考各算子TensorInfo对象初始化时支持的layout类型表格。                                                                                                                    |
 
 
-## 函数定义
+## 函数定义<a name="ZH-CN_TOPIC_0000002454065601"></a>
 
-### GEMM（单线程）&Linear（多线程）
+### GEMM（单线程）&Linear（多线程）<a name="ZH-CN_TOPIC_0000002453945485"></a>
 
-#### 功能描述
+#### 功能描述<a name="ZH-CN_TOPIC_0000002454386793"></a>
 
-**算子功能**
+**算子功能<a name="section29693348308"></a>**
 
 实现对输入数据的线性变换。
 
-**算子公式**
+**算子公式<a name="section155212044173014"></a>**
 
 ![GEMM算子公式](figures/zh-cn_formulaimage_0000002454445801.png)，其中B为权重，bias为偏置。
 
-#### 使用说明
+#### 使用说明<a name="ZH-CN_TOPIC_0000002420867900"></a>
 
-**接口定义**
+**接口定义<a name="section208791259142310"></a>**
 
 构造Gemm对象，构造时需要传入输入矩阵、权重矩阵、输出矩阵的Tensor信息，其中偏置矩阵可以不输入，会调用第二个构造函数进行初始化。
 
@@ -102,7 +102,7 @@ ValidateInput负责验证Gemm输入参数，并在算子构造过程中自动触
 |numThreads（可选）|int|线程数。|默认设为0时会使用GetMaxNumThreads返回的最大线程数|
 
 
-**支持数据类型**
+**支持数据类型<a name="section146211535192019"></a>**
 
 - 矩阵计算数据支持以下数据类型组合。（TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出为Type支持数据类型。）
 
@@ -130,7 +130,7 @@ ValidateInput负责验证Gemm输入参数，并在算子构造过程中自动触
 |5D|abcde/abced|abcde/abced|abcde/abced|abcde/abced|
 
 
-**使用示例**
+**使用示例<a name="section12807547102815"></a>**
 
 二维数据类型均为fp16的矩阵乘法运算示例。
 
@@ -164,15 +164,15 @@ weiTensor, dstTensor, numThreads);
 gemmLayer.Run(src, wei, dst, 1, 0, numThreads);
 ```
 
-### Linear+postops（relu，silu，gelu）
+### Linear+postops（relu，silu，gelu）<a name="ZH-CN_TOPIC_0000002454175873"></a>
 
-#### 功能描述
+#### 功能描述<a name="ZH-CN_TOPIC_0000002454426901"></a>
 
-**算子功能**
+**算子功能<a name="section115164104527"></a>**
 
 Linear+relu、Linear+silu、Linear+gelu：在Linear算子计算后，进行relu、silu以及gelu操作。
 
-**算子公式**
+**算子公式<a name="section1969542613522"></a>**
 
 |计算类型|forward|
 |--|--|
@@ -182,9 +182,9 @@ Linear+relu、Linear+silu、Linear+gelu：在Linear算子计算后，进行relu�
 |gelu_tanh|![gelu_tanh激活函数公式](figures/zh-cn_formulaimage_0000002454445805.png)|
 
 
-#### 使用说明
+#### 使用说明<a name="ZH-CN_TOPIC_0000002420708056"></a>
 
-**接口定义**
+**接口定义<a name="section234835885214"></a>**
 
 初始化Linear+relu、Linear+silu、Linear+gelu，构造时需要传入输入矩阵、权重矩阵、输出矩阵的tensor信息，其中偏置矩阵可以不传入，会调用第二个构造函数进行初始化。
 
@@ -239,7 +239,7 @@ ValidateInput验证Linear+relu、Linear+silu、Linear+gelu输入参数，并在�
 |numthreads|int|线程数。| 默认值：0                                                                                      |
 
 
-**支持数据类型**
+**支持数据类型<a name="section58051820155313"></a>**
 
 -  postops支持fp16/fp32/bf16数据类型（TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出为Type支持数据类型）。
 
@@ -265,7 +265,7 @@ ValidateInput验证Linear+relu、Linear+silu、Linear+gelu输入参数，并在�
     |5D|abcde/abced|abcde/abced|abcde/abced|abcde/abced|
 
 
-**使用示例**
+**使用示例<a name="section20634193719536"></a>**
 
 二维数据类型为FP32 ops为RES_IDENTIAL的linear+ops操作。
 
@@ -298,24 +298,24 @@ biasTensor, alpha, beta, algKind, numThreads);
 linearActivationLayerFwd.Run(src, wei, dst, bias, numThreads);
 ```
 
-### Linear+postops（resext，resmul，residential）
+### Linear+postops（resext，resmul，residential）<a name="ZH-CN_TOPIC_0000002454295773"></a>
 
-#### 功能描述
+#### 功能描述<a name="ZH-CN_TOPIC_0000002454386801"></a>
 
-**算子功能**
+**算子功能<a name="section55225391681"></a>**
 
 Linear+resext、Linear+resmul、Linear+residential：在Linear算子计算后，进行resext、resmul、residential操作。
 
-**算子公式**
+**算子公式<a name="section15610471481"></a>**
 
-- Linear+resext：linear输出加上gamma * res可表示为：![功能描述示意图](figures/zh-cn_formulaimage_0000002420886788.png)
+- Linear+resext：linear输出加上gamma * res可表示为：![功能描述<a name="ZH-CN_TOPIC_0000002454386801"></a>示意图](figures/zh-cn_formulaimage_0000002420886788.png)
 
-- Linear+resmul：linear输出乘以res可表示为：  ![功能描述示（图2）](figures/zh-cn_formulaimage_0000002420726896.png)
-- Linear+residential：linear输出加上res可表示为：  ![功能描述示（图3）](figures/zh-cn_formulaimage_0000002420726904.png)
+- Linear+resmul：linear输出乘以res可表示为：  ![功能描述<a name="ZH-CN_TOPIC_0000002454386801"></a>示（图2）](figures/zh-cn_formulaimage_0000002420726896.png)
+- Linear+residential：linear输出加上res可表示为：  ![功能描述<a name="ZH-CN_TOPIC_0000002454386801"></a>示（图3）](figures/zh-cn_formulaimage_0000002420726904.png)
 
-#### 使用说明
+#### 使用说明<a name="ZH-CN_TOPIC_0000002420867908"></a>
 
-**接口定义**
+**接口定义<a name="section7911235918"></a>**
 
 初始化Linear+resext、Linear+resmul、Linear+residential。构造时需要传入linear输入矩阵、linear权重矩阵、linear输出矩阵、res输入矩阵、linearRes输出矩阵的tensor信息，其中偏置矩阵可以不传入，会调用第二个构造函数进行初始化。
 
@@ -379,7 +379,7 @@ ValidateInput负责验证Linear+resext、Linear+resmul、Linear+residential输�
 |numthreads|int|线程数。| 默认值：0                                                                               |
 
 
-**支持数据类型**
+**支持数据类型<a name="section2185718398"></a>**
 
 - postops支持fp16/fp32/bf16数据类型（TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出为Type支持数据类型。）
 
@@ -406,7 +406,7 @@ ValidateInput负责验证Linear+resext、Linear+resmul、Linear+residential输�
     |5D|abcde/abced|abcde/abced|abcde/abced|abcde/abced|
 
 
-**使用示例**
+**使用示例<a name="section145510237108"></a>**
 
 二维数据类型为FP32 ops为RES_IDENTIAL的linear+ops操作。
 
@@ -447,11 +447,11 @@ biasTensor, resTensor, linearResTensor, alpha, beta, gamma, algKind, numThreads)
 linearResFwd.Run(src, wei, dst, bias, res, linearRes, gamma, numThreads);
 ```
 
-### Softmax
+### Softmax<a name="ZH-CN_TOPIC_0000002420776896"></a>
 
-#### 功能描述
+#### 功能描述<a name="ZH-CN_TOPIC_0000002454426909"></a>
 
-**算子功能**
+**算子功能<a name="section76291120165519"></a>**
 
 Softmax是一种常用的激活函数，特别在多分类问题中经常被使用。它将一组任意实数转换为概率分布，其输出值的范围在0到1之间，并且所有输出值的总和为1。
 
@@ -461,20 +461,20 @@ Softmax是一种常用的激活函数，特别在多分类问题中经常被使�
 - 非线性特征：Softmax函数是一个非线性函数，可以对输入进行非线性变换，增加模型的表现能力，从而更好地拟合复杂的数据模式。
 - 平移不变性：Softmax函数常用于输出层，将神经网络的原始输出转换为表示类别概率的向量。在训练过程中，Softmax输出与真实标签之间的差异可以用作损失函数，通过反向传播算法来更新网络参数，以最小化损失并提高模型性能。
 
-**算子公式**
+**算子公式<a name="section0572154913559"></a>**
 
 ![Softmax算子公式](figures/zh-cn_formulaimage_0000002420726940.png)
 
 其中：
 
--   ![功能描述示（图2）](figures/zh-cn_formulaimage_0000002420726928.png)是执行运算所沿的轴（axis）。
--   ![功能描述示（图3）](figures/zh-cn_formulaimage_0000002420726900.png)表示最外层的索引（位于该轴的左侧）。
--   ![功能描述示（图4）](figures/zh-cn_formulaimage_0000002420886828.png)表示最内层索引（位于该轴右侧）。
--   ![功能描述示（图5）](figures/zh-cn_formulaimage_0000002420886768.png)用于生成数值稳定的结果，其定义为：![Softmax max定义](figures/zh-cn_formulaimage_0000002420726924.png)。
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454426909"></a>示（图2）](figures/zh-cn_formulaimage_0000002420726928.png)是执行运算所沿的轴（axis）。
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454426909"></a>示（图3）](figures/zh-cn_formulaimage_0000002420726900.png)表示最外层的索引（位于该轴的左侧）。
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454426909"></a>示（图4）](figures/zh-cn_formulaimage_0000002420886828.png)表示最内层索引（位于该轴右侧）。
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454426909"></a>示（图5）](figures/zh-cn_formulaimage_0000002420886768.png)用于生成数值稳定的结果，其定义为：![Softmax max定义](figures/zh-cn_formulaimage_0000002420726924.png)。
 
-#### 使用说明
+#### 使用说明<a name="ZH-CN_TOPIC_0000002420708064"></a>
 
-**接口定义**
+**接口定义<a name="section1682571495613"></a>**
 
 初始化SoftmaxLayerFWD。构造时需要传入输入矩阵、权重矩阵、输出矩阵的tensor信息，其中偏置矩阵可以不传入，会调用第二个构造函数进行初始化。
 
@@ -515,7 +515,7 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &dstInfo, SizeType axi
 |axis|KuDNN::SizeType|维度信息|0<axis<srcInfo的维度如srcInfo为三维，0<axis<3|
 |algKind|KuDNN::SoftmaxAlgorithmKind|计算类型|KuDNN::SoftmaxAlgorithmKind::SOFTMAX|
 
-**支持数据类型**
+**支持数据类型<a name="section99481438185615"></a>**
 
 - SoftMax支持fp32数据类型（TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出为Type支持数据类型。）
 
@@ -539,7 +539,7 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &dstInfo, SizeType axi
     |4D|abcd|abcd|
     |5D|abcde|abcde|
 
-**使用示例**
+**使用示例<a name="section933210615577"></a>**
 
 二维数据类型为F32的Softmax操作。
 
@@ -563,26 +563,26 @@ KuDNN::SoftmaxLayerFWD softMaxLayerFwd(srcTensor, dstTensor, axis, algKind);
 softMaxLayerFwd.Run(src, dst);
 ```
 
-### Conv2d&Conv3d
+### Conv2d&Conv3d<a name="ZH-CN_TOPIC_0000002420617032"></a>
 
-#### 功能描述
+#### 功能描述<a name="ZH-CN_TOPIC_0000002454386809"></a>
 
-**算子功能**
+**算子功能<a name="section199526311571"></a>**
 
 在二维、三维空间实现卷积操作。
 
-**算子公式**
+**算子公式<a name="section114163595710"></a>**
 
 ![Conv卷积算子公式](figures/zh-cn_formulaimage_0000002420886764.png)
 
 其中：
 
--   ![功能描述（图2）](figures/zh-cn_formulaimage_0000002420886800.png)
--   ![功能描述（图3）](figures/zh-cn_formulaimage_0000002420726944.png)
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454386809"></a>（图2）](figures/zh-cn_formulaimage_0000002420886800.png)
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454386809"></a>（图3）](figures/zh-cn_formulaimage_0000002420726944.png)
 
-#### 使用说明
+#### 使用说明<a name="ZH-CN_TOPIC_0000002420867912"></a>
 
-**接口定义**
+**接口定义<a name="section8726131715812"></a>**
 
 初始化ConvolutionLayerFWD。构造时需要传入输入矩阵、权重矩阵、输出矩阵的tensor信息，其中dilates可以不传入，会默认使用{0, 0, 0}。
 
@@ -648,7 +648,7 @@ ValidateInput(const TensorInfo &src, const TensorInfo &weights, const TensorInfo
 |algKind|KuDNN::SoftmaxAlgorithmKind|计算类型|KuDNN::SoftmaxAlgorithmKind::SOFTMAX|
 
 
-**支持数据类型**
+**支持数据类型<a name="section315618353583"></a>**
 
 - Conv2d&3d支持fp16/fp32数据类型（TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出为Type支持数据类型）
 
@@ -672,7 +672,7 @@ ValidateInput(const TensorInfo &src, const TensorInfo &weights, const TensorInfo
     |5D|abcde/abced|abcde/abced|abcde/abced|abcde/abced|
 
 
-**使用示例**
+**使用示例<a name="section121091154105814"></a>**
 
 四维fp32数据类型的卷积操作。
 
@@ -708,29 +708,29 @@ float *bia = (float *)malloc(biaSize * sizeof(float));
 convFwdLayer.Run(src, wei, dst, bia);
 ```
 
-### GroupNorm
+### GroupNorm<a name="ZH-CN_TOPIC_0000002454175877"></a>
 
-#### 功能描述
+#### 功能描述<a name="ZH-CN_TOPIC_0000002454426913"></a>
 
-**算子功能**
+**算子功能<a name="section621520635919"></a>**
 
 组归一化算子。
 
-**算子公式**
+**算子公式<a name="section2312109597"></a>**
 
 ![GroupNorm组归一化公式](figures/zh-cn_formulaimage_0000002420886796.png)
 
 其中：
 
--   ![功能描述（图2）](figures/zh-cn_formulaimage_0000002454445797.png)
--   ![功能描述（图3）](figures/zh-cn_formulaimage_0000002420886776.png)
--   ![功能描述（图4）](figures/zh-cn_formulaimage_0000002454405713.png)是通道的可选缩放和偏移量。
--   ![功能描述（图5）](figures/zh-cn_formulaimage_0000002420726948.png)分别表示一批中一组通道的均值和方差。
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454426913"></a>（图2）](figures/zh-cn_formulaimage_0000002454445797.png)
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454426913"></a>（图3）](figures/zh-cn_formulaimage_0000002420886776.png)
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454426913"></a>（图4）](figures/zh-cn_formulaimage_0000002454405713.png)是通道的可选缩放和偏移量。
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454426913"></a>（图5）](figures/zh-cn_formulaimage_0000002420726948.png)分别表示一批中一组通道的均值和方差。
 - ε是一个用于提高数值稳定性的常量。
 
-#### 使用说明
+#### 使用说明<a name="ZH-CN_TOPIC_0000002420708068"></a>
 
-**接口定义**
+**接口定义<a name="section147051951643"></a>**
 
 初始化GroupNormalizationLayerFWD。构造时需要传入输入矩阵、缩放矩阵、组大小、输出矩阵的tensor信息以及归一化的flag。
 
@@ -781,7 +781,7 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &scaleshiftInfo, SizeT
 |dstInfo|KuDNN::TensorInfo|dst张量信息。|{shape{A, ... , D}, type, layout}|
 |flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。|无符号整型|
 
-**支持数据类型**
+**支持数据类型<a name="section490214516513"></a>**
 
 TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出为Type支持数据类型。
 
@@ -806,7 +806,7 @@ TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出�
     |4D|abcd|abcd|
     |5D|abcde|abcde|
 
-**使用示例**
+**使用示例<a name="section156110161750"></a>**
 
 使用fp16数据类型组归一化，srcInfo数据排布为KuDNN::Layout::ABCD，scaleShiftInfo数据排布为KuDNN::Layout::A，dstInfo数据排布KuDNN::Layout::ABCD。
 
@@ -840,27 +840,27 @@ float eps = 1e-5;
 gnormLayer.Run(src, dst, scale, shift, mean, variance, true, eps);
 ```
 
-### LayerNorm
+### LayerNorm<a name="ZH-CN_TOPIC_0000002454295777"></a>
 
-#### 功能描述
+#### 功能描述<a name="ZH-CN_TOPIC_0000002454386813"></a>
 
-**算子功能**
+**算子功能<a name="section860033018511"></a>**
 
 层归一化算子。
 
-**算子公式**
+**算子公式<a name="section9388634153"></a>**
 
 ![LayerNorm层归一化公式](figures/zh-cn_formulaimage_0000002420886760.png)
 
 其中：
 
--   ![功能描述示（图2）](figures/zh-cn_formulaimage_0000002420726908.png)是通道的可选缩放和偏移量。
--   ![功能描述示（图3）](figures/zh-cn_formulaimage_0000002420886792.png)是均值和方差。
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454386813"></a>示（图2）](figures/zh-cn_formulaimage_0000002420726908.png)是通道的可选缩放和偏移量。
+-   ![功能描述<a name="ZH-CN_TOPIC_0000002454386813"></a>示（图3）](figures/zh-cn_formulaimage_0000002420886792.png)是均值和方差。
 - ε是一个用于提高数值稳定性的常量。
 
-#### 使用说明
+#### 使用说明<a name="ZH-CN_TOPIC_0000002420867916"></a>
 
-**接口定义**
+**接口定义<a name="section1759185212517"></a>**
 
 初始化NormalizationLayerFWD。构造时需要传入输入矩阵、缩放矩阵、输出矩阵的tensor信息，其中statsinfo是均值和方差的描述信息。
 
@@ -912,7 +912,7 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &statsInfo,const Tenso
 |dstInfo|KuDNN::TensorInfo|输出矩阵信息。| {shape{A, ... , D}, type, layout}                                                                            |
 |flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。| 默认值：NONE<br>可选：<ul><li>USE_GLOBAL_STATS</li><li>USE_SCALE</li><li>USE_SHIFT</li><li>FUSE_NORM_RELU</li></ul> |
 
-**支持数据类型**
+**支持数据类型<a name="section1036024368"></a>**
 
 -   NormalizationLayerFWD支持fp16/fp32数据类型。（TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出为Type支持数据类型。）
 
@@ -936,7 +936,7 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &statsInfo,const Tenso
     |4D|abcd|abcd|
     |5D|abcde|abcde|
 
-**使用示例**
+**使用示例<a name="section1563611141615"></a>**
 
 使用float数据类型层归一化，srcInfo数据排布为KuDNN::Layout::ABCDE，statInfo数据排布为KuDNN::Layout::ABCD，scaleShiftInfo数据排布为KuDNN::Layout::A，dstInfo数据排布KuDNN::Layout::ABCDE。
 
@@ -970,15 +970,15 @@ float eps = 1e-5;
 lnormLayer.Run(src, dst, scale, shift, mean, variance, true, eps);
 ```
 
-### RMSNorm
+### RMSNorm<a name="ZH-CN_TOPIC_0000002420776900"></a>
 
-#### 功能描述
+#### 功能描述<a name="ZH-CN_TOPIC_0000002454426917"></a>
 
-**算子功能**
+**算子功能<a name="section1962492810611"></a>**
 
 Root Mean Square Normalization，均方根归一化。
 
-**算子公式**
+**算子公式<a name="section658515351365"></a>**
 
 ![RMSNorm均方根归一化公式](figures/zh-cn_formulaimage_0000002420726920.png)，![RMSNorm参数](figures/zh-cn_formulaimage_0000002454405709.png)
 
@@ -989,9 +989,9 @@ Root Mean Square Normalization，均方根归一化。
 -   x<sup>i</sup>是输入张量在最后一个维度上的第i个元素。
 -   ε是一个很小的正数用于避免除以零。
 
-#### 使用说明
+#### 使用说明<a name="ZH-CN_TOPIC_0000002420708072"></a>
 
-**接口定义**
+**接口定义<a name="section522720556618"></a>**
 
 初始化RMSNormalizationLayerFWD。构造时需要传入输入矩阵、缩放矩阵、输出矩阵的tensor信息，其中statsinfo是均值和方差的描述信息。
 
@@ -1044,7 +1044,7 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &statsInfo,const Tenso
 |flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。| 默认值：NONE<br>可选：<ul><li>USE_GLOBAL_STATS使用传入的mean和var来计算。</li><li>USE_SCALE对归一化结果再放缩。</li><li>USE_SHIFT对归一化结果再偏移。</li></ul> |
 
 
-**支持数据类型**
+**支持数据类型<a name="section13759155579"></a>**
 
 -   RMSNorm支持fp16数据类型。（TensorInfo对象初始化时需传入Shape、Type、Layout参数，此处列出为Type支持数据类型。）
 
@@ -1068,7 +1068,7 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &statsInfo,const Tenso
     |4D|abcd|abcd|
     |5D|abcde|abcde|
 
-**使用示例**
+**使用示例<a name="section7831131611713"></a>**
 
 使用fp16数据类型均方根归一化，srcInfo数据排布为KuDNN::Layout::AB，statInfo数据排布为KuDNN::Layout::A，scaleShiftInfo数据排布为KuDNN::Layout::A，dstInfo数据排布KuDNN::Layout::AB。
 
@@ -1099,15 +1099,15 @@ float eps = 1e-5;
 rmsLayer1.Run(src, dst, scale, variance, true, eps);
 ```
 
-### RoPE
+### RoPE<a name="ZH-CN_TOPIC_0000002420617036"></a>
 
-#### 功能描述
+#### 功能描述<a name="ZH-CN_TOPIC_0000002454386817"></a>
 
-**算子功能**
+**算子功能<a name="section1262272718714"></a>**
 
 Rotary Position Embedding，对key和query应用旋转位置编码。
 
-**算子公式**
+**算子公式<a name="section1627716303713"></a>**
 
 RoPE的核心思想是通过旋转操作将位置信息嵌入到向量中，而不是简单地相加。具体来说，对于每个位置i和维度d，RoPE的公式如下：
 
@@ -1120,9 +1120,9 @@ RoPE的核心思想是通过旋转操作将位置信息嵌入到向量中，而�
 - d<sub>model</sub>是模型的维度（通常是嵌入向量的维度）。
 - cos和sin是余弦和正弦函数，用于生成选择角度。
 
-#### 使用说明
+#### 使用说明<a name="ZH-CN_TOPIC_0000002420867920"></a>
 
-**接口定义**
+**接口定义<a name="section134248473713"></a>**
 
 初始化RopeLayerFWD。构造时需要传入最大支持的文本上下文长度、head的特征维度、计算角度theta的基数。
 
@@ -1171,7 +1171,7 @@ ValidateInput(const int maxPosition, const int dim, const float base, const floa
 |scaling_factor|float|theta的放缩因子。|theta的放缩因子|
 
 
-**支持的数据类型**
+**支持的数据类型<a name="section925414113811"></a>**
 
 RoPE支持fp16数据类型。（query和key指针指向数据类型。）
 
@@ -1189,7 +1189,7 @@ RoPE支持fp16数据类型。（query和key指针指向数据类型。）
 - H：表示head_num头数量。
 - D：表示head_dim头特征维度。
 
-**使用示例**
+**使用示例<a name="section957112917810"></a>**
 
 在最大的上下文长度max_position为10000，head的特征维度dim为128时，对query和key进行旋转位置编码。
 
@@ -1209,15 +1209,15 @@ int *positionIds = (int *)malloc(seqLen * sizeof(int));
 layer.Run(query, key, qStride, kStride, batchSize, seqLen, qHeads, kHeads, positionIds);
 ```
 
-### Embedding
+### Embedding<a name="ZH-CN_TOPIC_0000002454175881"></a>
 
-#### 功能描述
+#### 功能描述<a name="ZH-CN_TOPIC_0000002454426921"></a>
 
-**算子功能**
+**算子功能<a name="section185251222386"></a>**
 
 将整数索引映射到一个固定大小的向量。
 
-**算子公式**
+**算子公式<a name="section1545713251582"></a>**
 
 ![](figures/zh-cn_formulaimage_0000002420726932.png)
 
@@ -1227,9 +1227,9 @@ layer.Run(query, key, qStride, kStride, batchSize, seqLen, qHeads, kHeads, posit
 - W是一个二维张量，其形状为[num_embeddings, embedding_dim]，其中每一行表示一个嵌入向量。
 - W[x]表示从权重矩阵W中取出索引为x的行作为嵌入向量。
 
-#### 使用说明
+#### 使用说明<a name="ZH-CN_TOPIC_0000002420708076"></a>
 
-**接口定义**
+**接口定义<a name="section63661944282"></a>**
 
 初始化EmbeddingLayerFWD。
 
@@ -1272,11 +1272,11 @@ ValidateInput(const int num_embeddings, const int embedding_dim, __fp16 *_weight
 |max_norm|float|指定权重向量的最大范数。|推理阶段不涉及|
 |norm_type|float|指定权重向量的范数类型。|推理阶段不涉及|
 
-**支持数据类型**
+**支持数据类型<a name="section133417571683"></a>**
 
 Embedding支持fp16数据类型。（g_weight数组数据类型）_weight支持数据类型为fp16。
 
-**使用示例**
+**使用示例<a name="section78795111199"></a>**
 
 将g_weight数组中对应索引数组indice中每个索引对应的向量取出，嵌入到固定大小的结果向量中。
 

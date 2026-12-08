@@ -1,8 +1,8 @@
-# KuDNN适配PyTorch接口说明
+# KuDNN适配PyTorch接口说明<a name="ZH-CN_TOPIC_0000002454362105"></a>
 
-## 算子接口
+## 算子接口<a name="ZH-CN_TOPIC_0000002454364649"></a>
 
-### 接口说明
+### 接口说明<a name="ZH-CN_TOPIC_0000002420685886"></a>
 
 KuDNN支持的适配后接口如[表1](#table117686416385)所示。
 
@@ -27,13 +27,13 @@ KuDNN支持的适配后接口如[表1](#table117686416385)所示。
 |int8|torch.int8|
 |int32|torch.int32|
 
-### Linear
+### Linear<a name="ZH-CN_TOPIC_0000002420845746"></a>
 
-**接口功能**
+**接口功能<a name="section471212106432"></a>**
 
 PyTorch的Linear用于创建全连接层，进行线性变换![](figures/zh-cn_formulaimage_0000002420852790.png)。
 
-**函数原型**
+**函数原型<a name="section895742612433"></a>**
 
 ```python
 torch.nn.Linear(
@@ -45,7 +45,7 @@ torch.nn.Linear(
 )
 ```
 
-**参数说明**
+**参数说明<a name="section18861127104319"></a>**
 
 **表 1**  参数说明
 
@@ -57,13 +57,13 @@ torch.nn.Linear(
 |device|torch.device|否|计算设备（如“cpu”，“cuda”）。|
 |dtype|torch.dtype|否|权重数据类型（如torch.float16、torch.float32）。|
 
-### Softmax
+### Softmax<a name="ZH-CN_TOPIC_0000002454244757"></a>
 
-**接口功能**
+**接口功能<a name="section471212106432"></a>**
 
 沿指定维度计算归一化指数概率分布。
 
-**函数原型**
+**函数原型<a name="section895742612433"></a>**
 
 ```python
 torch.nn.Softmax(
@@ -77,7 +77,7 @@ torch.nn.functional.softmax(
 ) -> Tensor
 ```
 
-**参数说明**
+**参数说明<a name="section18861127104319"></a>**
 
 **表 1**  参数说明
 
@@ -88,15 +88,15 @@ torch.nn.functional.softmax(
 |dtype|torch.dtype|否|输出数据类型（函数式专用）。|
 
 
-### Conv
+### Conv<a name="ZH-CN_TOPIC_0000002454364653"></a>
 
-**接口功能**
+**接口功能<a name="section471212106432"></a>**
 
 Conv2d卷积操作：提取图像/特征图的局部空间特征。
 
 Conv3d对三维体积数据执行卷积操作，提取时空特征。
 
-**函数原型**
+**函数原型<a name="section895742612433"></a>**
 
 ```python
 torch.nn.Conv2d(
@@ -127,7 +127,7 @@ torch.nn.Conv3d(
 )
 ```
 
-**参数说明**
+**参数说明<a name="section18861127104319"></a>**
 
 **表 1** Conv2d参数说明
 
@@ -158,13 +158,13 @@ torch.nn.Conv3d(
 |padding_mode|str|否|填充模式（"zeros", "reflect", "replicate", "circular"）。|
 
 
-### GroupNorm
+### GroupNorm<a name="ZH-CN_TOPIC_0000002420685890"></a>
 
-**接口功能**
+**接口功能<a name="section471212106432"></a>**
 
 沿通道维度分组归一化（独立于batch大小）。
 
-**函数原型**
+**函数原型<a name="section895742612433"></a>**
 
 ```python
 torch.nn.GroupNorm(
@@ -177,7 +177,7 @@ torch.nn.GroupNorm(
 )
 ```
 
-**参数说明**
+**参数说明<a name="section18861127104319"></a>**
 
 **表 1** 参数说明
 
@@ -188,13 +188,13 @@ torch.nn.GroupNorm(
 |eps|float|否|数值稳定性常数（默认值：1e-5）。|
 |affine|bool|否|是否学习缩放因子γ和偏移β（默认值：True）。|
 
-### LayerNorm
+### LayerNorm<a name="ZH-CN_TOPIC_0000002420845754"></a>
 
-**接口功能**
+**接口功能<a name="section471212106432"></a>**
 
 对单个样本的所有特征进行归一化。
 
-**函数原型**
+**函数原型<a name="section895742612433"></a>**
 
 ```python
 torch.nn.LayerNorm(
@@ -206,7 +206,7 @@ torch.nn.LayerNorm(
 )
 ```
 
-**参数说明**
+**参数说明<a name="section18861127104319"></a>**
 
 **表 1**  参数说明
 
@@ -216,13 +216,13 @@ torch.nn.LayerNorm(
 |eps|float|否|数值稳定性常数（默认值：1e-5）。|
 |elementwise_affine|bool|否|是否逐元素学习γ和β（默认值：True）。|
 
-### RMSNorm
+### RMSNorm<a name="ZH-CN_TOPIC_0000002454244761"></a>
 
-**接口功能**
+**接口功能<a name="section471212106432"></a>**
 
 LayerNorm的轻量变体，仅使用均方根值归一化（无均值中心化）。
 
-**函数原型**
+**函数原型<a name="section895742612433"></a>**
 
 ```python
 class RMSNorm(torch.nn.Module):
@@ -238,7 +238,7 @@ class RMSNorm(torch.nn.Module):
 
 ```
 
-**参数说明**
+**参数说明<a name="section18861127104319"></a>**
 
 **表 1**  参数说明
 
@@ -249,13 +249,13 @@ class RMSNorm(torch.nn.Module):
 |weight|tensor|否|可学习的缩放因子（自动创建）。|
 
 
-### Embedding
+### Embedding<a name="ZH-CN_TOPIC_0000002454364657"></a>
 
-**接口功能**
+**接口功能<a name="section471212106432"></a>**
 
 将离散索引映射为连续向量（查表操作）。
 
-**函数原型**
+**函数原型<a name="section895742612433"></a>**
 
 ```python
 torch.nn.Embedding(
@@ -272,7 +272,7 @@ torch.nn.Embedding(
 )
 ```
 
-**参数说明**
+**参数说明<a name="section10535132319400"></a>**
 
 **表 1** 参数说明
 
@@ -287,7 +287,7 @@ torch.nn.Embedding(
 |sparse|bool|否| 是否使用稀疏梯度（默认值：False）。                 |
 
 
-## 使用示例
+## 使用示例<a name="ZH-CN_TOPIC_0000002420685894"></a>
 
 使用前配置环境变量KML_BLAS_NOT_USE_HBM=1关闭片上内存。
 
@@ -300,13 +300,13 @@ export KML_BLAS_NOT_USE_HBM=1
 >
 >![](figures/mmleak.png)
 
-### Linear
+### Linear<a name="ZH-CN_TOPIC_0000002420845758"></a>
 
-**场景说明**
+**场景说明<a name="section18861127104319"></a>**
 
 对输入tensor进行线性变换，目前KuDNN支持torch.int8、torch.float16和torch.float32数据类型，其他数据类型会走开源分支。
 
-**示例代码**
+**示例代码<a name="section1613018395361"></a>**
 
 ```python
 import torch
@@ -329,13 +329,13 @@ print("linear输出形状", output_tensor.shape)
 print(output_tensor)
 ```
 
-### Softmax
+### Softmax<a name="ZH-CN_TOPIC_0000002454244765"></a>
 
-**场景说明**
+**场景说明<a name="section471212106432"></a>**
 
 多分类任务中沿指定维度计算归一化指数概率分布，目前KuDNN支持torch.float32数据类型，其他数据类型会使用开源分支。
 
-**示例代码**
+**示例代码<a name="section1613018395361"></a>**
 
 ```python
 import torch
@@ -353,9 +353,9 @@ probs = m(logits)
 print(probs)
 ```
 
-### Conv
+### Conv<a name="ZH-CN_TOPIC_0000002454364661"></a>
 
-**场景说明**
+**场景说明<a name="section471212106432"></a>**
 
 Conv2d：常用于边缘检测、特征提取。
 
@@ -363,7 +363,7 @@ Conv3d：常用于时空特征提取。
 
 目前KuDNN支持torch.float16和torch.float32数据类型，其他数据类型会使用开源分支。
 
-**示例代码**
+**示例代码<a name="section1613018395361"></a>**
 
 ```python
 import torch
@@ -388,13 +388,13 @@ print("Conv3d输出形状", y.shape)
 print(y)
 ```
 
-### GroupNorm
+### GroupNorm<a name="ZH-CN_TOPIC_0000002420685898"></a>
 
-**场景说明**
+**场景说明<a name="section471212106432"></a>**
 
 使用均方差对tensor做归一化，目前KuDNN支持torch.float16和torch.float32数据类型，其他数据类型会走开源分支。
 
-**示例代码**
+**示例代码<a name="section1613018395361"></a>**
 
 ```python
 import torch
@@ -416,13 +416,13 @@ output = group_norm(input)
 print("GroupNorm 输出形状:", output.shape)  # 保持原形状
 ```
 
-### LayerNorm
+### LayerNorm<a name="ZH-CN_TOPIC_0000002420845762"></a>
 
-**场景说明**
+**场景说明<a name="section471212106432"></a>**
 
 使用均方差对tensor做归一化，目前KuDNN支持torch.float16和torch.float32数据类型，其他数据类型会走开源分支。
 
-**示例代码**
+**示例代码<a name="section1613018395361"></a>**
 
 ```python
 import torch
@@ -445,13 +445,13 @@ print("LayerNorm 输出均值:", output.mean(dim=-1))  # 应接近0
 print("LayerNorm 输出方差:", output.var(dim=-1, unbiased=False))  # 应接近1
 ```
 
-### RMSNorm
+### RMSNorm<a name="ZH-CN_TOPIC_0000002454244769"></a>
 
-**场景说明**
+**场景说明<a name="section471212106432"></a>**
 
 使用均方差对tensor做归一化，目前KuDNN支持torch.float16类型，其他数据类型会走开源分支。
 
-**示例代码**
+**示例代码<a name="section1613018395361"></a>**
 
 ```python
 import torch
@@ -473,13 +473,13 @@ print("RMSNorm 输出形状:", output.shape)  # 同输入
 print("RMSNorm 最后一维RMS:", torch.sqrt(torch.mean(output.pow(2), dim=-1)))  # 接近scale值
 ```
 
-### Embedding
+### Embedding<a name="ZH-CN_TOPIC_0000002454364665"></a>
 
-**场景说明**
+**场景说明<a name="section471212106432"></a>**
 
 将离散ID映射为稠密向量，目前KuDNN支持torch.float16数据类型，其他数据类型会走开源分支。
 
-**示例代码**
+**示例代码<a name="section1613018395361"></a>**
 
 ```
 import torch
