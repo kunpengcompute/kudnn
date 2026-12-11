@@ -779,7 +779,7 @@ ValidateInput(const TensorInfo &srcInfo, const TensorInfo &scaleshiftInfo, SizeT
 |scaleshiftInfo|KuDNN::TensorInfo|scale张量信息。|{shape{D}, type, layout}|
 |groupSize|KuDNN::SizeType|分组信息。|无符号整型，在第二维度上分组的个数|
 |dstInfo|KuDNN::TensorInfo|dst张量信息。|{shape{A, ... , D}, type, layout}|
-|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。|无符号整型|
+|flags|KuDNN::NormalizationFlags|枚举类，用于选择归一化方式。|默认值：NONE；可选：USE_GLOBAL_STATS/USE_SCALE/USE_SHIFT|
 
 **支持数据类型<a name="section490214516513"></a>**
 
