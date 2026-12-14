@@ -6,19 +6,19 @@
 
 KuDNN支持的适配后接口如[表1](#table117686416385)所示。
 
-**表 1**  接口说明
+**表1** KuDNN支持的算子及数据类型<a name="table117686416385"></a>
 
 |算子|功能| KuDNN支持数据类型                                                                                                                                                                                                                                          |
 |--|--|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |Linear算子|线性变换。| input weight bias output（fp16 fp16 fp16 fp16）<br>input weight bias output（fp16 fp16 fp32 fp32）<br>input weight bias output（int8 int8 int32 int32）<br>input weight bias output（fp16 int8 int32 fp32）<br>input weight bias output（fp32 fp32 fp32 fp32） |
-|SoftMax算子|概率分布归一化。| fp32                                                                                                                                                                                                                                                 |
+|Softmax算子|概率分布归一化。| fp32                                                                                                                                                                                                                                                 |
 |Conv算子|局部特征提取。| fp16、fp32                                                                                                                                                                                                                                            |
 |GroupNorm算子|通道分组归一化。| fp16、fp32                                                                                                                                                                                                                                            |
 |LayerNorm算子|层分组归一化。| fp16、fp32                                                                                                                                                                                                                                            |
 |RMSNorm算子|均方根归一化。| fp16                                                                                                                                                                                                                                                 |
 |Embedding算子|将整数索引到固定向量。| fp16                                                                                                                                                                                                                                                 |
 
-**表 2**  数据类型
+**表2** 数据类型
 
 |数据类型|对应torch数据类型|
 |--|--|
@@ -47,14 +47,14 @@ torch.nn.Linear(
 
 **参数说明<a name="section18861127104319"></a>**
 
-**表 1**  参数说明
+**表1** 参数说明
 
 |参数|类型|必填|说明|
 |--|--|--|--|
 |in_features|int|是|输入特征维度。|
 |out_features|int|是|输出特征维度。|
 |bias|bool|否|是否包含偏置（默认值：True）。|
-|device|torch.device|否|计算设备（如“cpu”，“cuda”）。|
+|device|torch.device|否|计算设备（如“cpu”、“cuda”）。|
 |dtype|torch.dtype|否|权重数据类型（如torch.float16、torch.float32）。|
 
 ### Softmax<a name="ZH-CN_TOPIC_0000002454244757"></a>
@@ -79,7 +79,7 @@ torch.nn.functional.softmax(
 
 **参数说明<a name="section18861127104319"></a>**
 
-**表 1**  参数说明
+**表1** 参数说明
 
 |参数|类型|必填|说明|
 |--|--|--|--|
@@ -129,7 +129,7 @@ torch.nn.Conv3d(
 
 **参数说明<a name="section18861127104319"></a>**
 
-**表 1** Conv2d参数说明
+**表1** Conv2d参数说明
 
 |参数|类型|必填|说明|
 |--|--|--|--|
@@ -143,7 +143,7 @@ torch.nn.Conv3d(
 |bias|bool|否|是否添加偏置（默认值：True）。|
 |padding_mode|str|否|填充模式（"zeros", "reflect", "replicate", "circular"）。|
 
-**表 2** Conv3d
+**表2** Conv3d
 
 |参数|类型|必填|说明|
 |--|--|--|--|
@@ -179,11 +179,11 @@ torch.nn.GroupNorm(
 
 **参数说明<a name="section18861127104319"></a>**
 
-**表 1** 参数说明
+**表1** 参数说明
 
 |参数|类型|必填|说明|
 |--|--|--|--|
-|num_groups|int|是|分组数量（需被num_channels整除）。|
+|num_groups|int|是|分组数量（需能整除num_channels）。|
 |num_channels|int|是|输入通道总数。|
 |eps|float|否|数值稳定性常数（默认值：1e-5）。|
 |affine|bool|否|是否学习缩放因子γ和偏移β（默认值：True）。|
@@ -208,7 +208,7 @@ torch.nn.LayerNorm(
 
 **参数说明<a name="section18861127104319"></a>**
 
-**表 1**  参数说明
+**表1** 参数说明
 
 |参数|类型|必填|说明|
 |--|--|--|--|
@@ -240,7 +240,7 @@ class RMSNorm(torch.nn.Module):
 
 **参数说明<a name="section18861127104319"></a>**
 
-**表 1**  参数说明
+**表1** 参数说明
 
 |参数|类型|必填|说明|
 |--|--|--|--|
@@ -274,7 +274,7 @@ torch.nn.Embedding(
 
 **参数说明<a name="section10535132319400"></a>**
 
-**表 1** 参数说明
+**表1** 参数说明
 
 |参数|类型|必填| 说明                                 |
 |--|--|--|------------------------------------|
@@ -296,7 +296,7 @@ export KML_BLAS_NOT_USE_HBM=1
 ```
 
 >![](public_sys-resources/icon-caution.gif) **注意：**
->目前使用KuDNN库需要关闭片上内存，原因是KuDNN使用kblas库在启用片上内存时依赖开源库libnuma.so。KuDNN启用asan扫描显示该开源库存在内存泄漏问题。([issue地址](https://github.com/numactl/numactl/issues/247))
+>目前使用KuDNN库需要关闭片上内存，原因是KuDNN使用kblas库在启用片上内存时依赖开源库libnuma.so。KuDNN启用ASan扫描显示该开源库存在内存泄漏问题。（[issue地址](https://github.com/numactl/numactl/issues/247)）
 >
 >![](figures/mmleak.png)
 
@@ -319,7 +319,7 @@ torch._C._set_kdnn_enabled(True)
 input_tensor = torch.randn(128, 20)
 
 # 构造linear层
-linear = nn.Linear(20, 30, bias=True) # input_feature为20， output_feature为30
+linear = nn.Linear(20, 30, bias=True) # in_features为20， out_features为30
 
 #前向计算
 output_tensor = linear(input_tensor) # output_tensor shape 为 [128,30]
@@ -449,7 +449,7 @@ print("LayerNorm 输出方差:", output.var(dim=-1, unbiased=False))  # 应接�
 
 **场景说明<a name="section471212106432"></a>**
 
-使用均方差对tensor做归一化，目前KuDNN支持torch.float16类型，其他数据类型会走开源分支。
+使用均方根对tensor做归一化，目前KuDNN支持torch.float16类型，其他数据类型会走开源分支。
 
 **示例代码<a name="section1613018395361"></a>**
 
@@ -457,11 +457,11 @@ print("LayerNorm 输出方差:", output.var(dim=-1, unbiased=False))  # 应接�
 import torch
 import torch.nn as nn
 
-# 启用kdnn
+# 启用KuDNN
 torch._C._set_kdnn_enabled(True)
 
 # 输入数据: (batch_size, seq_len, hidden_dim)
-input = torch.randn(2, 5, 10)
+input = torch.randn(2, 5, 10, dtype=torch.float16)
 
 # 构造RMSNorm层
 # 对最后一维归一化指定eps为1e-5并指定数据类型为fp16
@@ -481,11 +481,11 @@ print("RMSNorm 最后一维RMS:", torch.sqrt(torch.mean(output.pow(2), dim=-1)))
 
 **示例代码<a name="section1613018395361"></a>**
 
-```
+```python
 import torch
 import torch.nn as nn
 
-# 启用kdnn
+# 启用KuDNN
 torch._C._set_kdnn_enabled(True)
 
 # 构造Embedding层
